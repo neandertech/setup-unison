@@ -122,7 +122,7 @@ async function run() {
     }
     finally { }
 }
-downloadUCM();
+run();
 
 
 /***/ }),
