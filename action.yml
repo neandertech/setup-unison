@@ -1,4 +1,4 @@
-name: 'unison-setup-action'
+name: 'setup-unison'
 description: 'Installs UCM and manages its cache'
 author: 'Olivier Mélois'
 branding:
