@@ -49,11 +49,11 @@ async function downloadUCM(): Promise<string> {
   console.log(downloaded)
   const archive = `${downloaded}.tar.gz`
   await cli.exec('mv', [downloaded, archive])
-  fs.readdir('.', (err, files) => { files.forEach((file) => { console.log(file)})})
   ucmBinary = archive
   if (!ucmBinary) core.setFailed(`Couldn't download UCM`)
   if (ucmBinary.endsWith('.tar.gz')) {
     await cli.exec('tar', ['-xz', ucmBinary])
+    fs.readdirSync('.').forEach((file) => { console.log(file)})
     ucmBinary = "ucm"
   }
   return ucmBinary
