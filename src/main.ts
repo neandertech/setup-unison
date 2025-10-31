@@ -42,7 +42,7 @@ async function downloadUCM(): Promise<string> {
   const architecture = getArch(process.arch)
   const operatingSystem = getOS(process.platform)
   const urlEncodedVersion = encodeURIComponent(`release/${ucmVersion}`)
-  const downloadURL = `${unisonGithubRepo}/releases/download/${urlEncodedVersion}/ucm-${architecture}-${operatingSystem}.tar.gz`
+  const downloadURL = `${unisonGithubRepo}/releases/download/${urlEncodedVersion}/ucm-${operatingSystem}-${architecture}.tar.gz`
   let ucmBinary = ''
   const guid = await tc.downloadTool(downloadURL)
   const archive = `${guid}.gz`
