@@ -44,7 +44,7 @@ const cli = __importStar(__nccwpck_require__(5236));
 const core = __importStar(__nccwpck_require__(7484));
 const tc = __importStar(__nccwpck_require__(3472));
 const ucmVersion = core.getInput('version');
-const unisonGithubRepo = 'https://github.com/unisonweb/unison/';
+const unisonGithubRepo = 'https://github.com/unisonweb/unison';
 function getArch(arch) {
     if (arch === 'x64') {
         return 'x64';

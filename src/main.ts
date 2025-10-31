@@ -3,7 +3,7 @@ import * as core from '@actions/core'
 import * as tc from '@actions/tool-cache'
 
 const ucmVersion = core.getInput('version')
-const unisonGithubRepo = 'https://github.com/unisonweb/unison/'
+const unisonGithubRepo = 'https://github.com/unisonweb/unison'
 
 function getArch(arch: string): string {
   if (arch === 'x64') {
