@@ -1,0 +1,21 @@
+name: 'unison-setup-action'
+description: 'Installs UCM and manages its cache'
+author: 'Olivier Mélois'
+branding:
+  icon: 'code'
+  color: 'purple'
+inputs:
+  version:
+    description: 'The version of UCM to install. Defaults to latest'
+    required: false
+    default: '0.5.49'
+  disableCache:
+    description: 'Set to false to disable caching between GHA runs'
+    required: false
+    default: 'false'
+outputs:
+  ucm-version:
+    description: 'Version of the installed UCM'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

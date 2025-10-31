@@ -1,0 +1,28 @@
+name: Build and test
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+jobs:
+  build-and-test-project:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Install UCM
+        id: install-ucm
+        uses: ./
+      - name: Print version information
+        if: steps.install-ucm.outputs.ucm-version != ''
+        run: echo ${{ steps.install-ucm.outputs.version-string }}
+      - name: Tag version
+        if: ${{ github.event_name == 'push' }}
+        run: |
+          echo "Tagging version: ${{ steps.install-ucm.outputs.version-string }}"
+          git tag  v${{ steps.install-ucm.outputs.version-string }}
+          git tag --force v1 v${{ steps.install-ucm.outputs.version-string }}
+          git push origin --tags
