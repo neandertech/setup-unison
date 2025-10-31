@@ -43,6 +43,7 @@ Object.defineProperty(exports, "__esModule", ({ value: true }));
 const cli = __importStar(__nccwpck_require__(5236));
 const core = __importStar(__nccwpck_require__(7484));
 const tc = __importStar(__nccwpck_require__(3472));
+const fs = __importStar(__nccwpck_require__(3024));
 const ucmVersion = core.getInput('version');
 const unisonGithubRepo = 'https://github.com/unisonweb/unison';
 function getArch(arch) {
@@ -85,9 +86,11 @@ async function downloadUCM() {
     const urlEncodedVersion = encodeURIComponent(`release/${ucmVersion}`);
     const downloadURL = `${unisonGithubRepo}/releases/download/${urlEncodedVersion}/ucm-${operatingSystem}-${architecture}.tar.gz`;
     let ucmBinary = '';
-    const guid = await tc.downloadTool(downloadURL);
-    const archive = `${guid}.gz`;
-    await cli.exec('mv', [guid, archive]);
+    const downloaded = await tc.downloadTool(downloadURL);
+    console.log(downloaded);
+    const archive = `${downloaded}.tar.gz`;
+    await cli.exec('mv', [downloaded, archive]);
+    fs.readdir('.', (err, files) => { files.forEach((file) => { console.log(file); }); });
     ucmBinary = archive;
     if (!ucmBinary)
         core.setFailed(`Couldn't download UCM`);
@@ -28427,6 +28430,14 @@ module.exports = require("node:crypto");
 
 "use strict";
 module.exports = require("node:events");
+
+/***/ }),
+
+/***/ 3024:
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("node:fs");
 
 /***/ }),
 

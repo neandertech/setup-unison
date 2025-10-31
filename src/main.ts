@@ -1,6 +1,7 @@
 import * as cli from '@actions/exec'
 import * as core from '@actions/core'
 import * as tc from '@actions/tool-cache'
+import * as fs from 'node:fs'
 
 const ucmVersion = core.getInput('version')
 const unisonGithubRepo = 'https://github.com/unisonweb/unison'
@@ -44,9 +45,11 @@ async function downloadUCM(): Promise<string> {
   const urlEncodedVersion = encodeURIComponent(`release/${ucmVersion}`)
   const downloadURL = `${unisonGithubRepo}/releases/download/${urlEncodedVersion}/ucm-${operatingSystem}-${architecture}.tar.gz`
   let ucmBinary = ''
-  const guid = await tc.downloadTool(downloadURL)
-  const archive = `${guid}.gz`
-  await cli.exec('mv', [guid, archive])
+  const downloaded = await tc.downloadTool(downloadURL)
+  console.log(downloaded)
+  const archive = `${downloaded}.tar.gz`
+  await cli.exec('mv', [downloaded, archive])
+  fs.readdir('.', (err, files) => { files.forEach((file) => { console.log(file)})})
   ucmBinary = archive
   if (!ucmBinary) core.setFailed(`Couldn't download UCM`)
   if (ucmBinary.endsWith('.tar.gz')) {
@@ -76,7 +79,7 @@ async function run(): Promise<void> {
       await ucm('--version')
       core.setOutput('ucm-version', ucmVersion)
     })
-  } finally {}
+  } finally { }
 }
 
 run()
