@@ -44,19 +44,18 @@ async function downloadUCM(): Promise<string> {
   const operatingSystem = getOS(process.platform)
   const urlEncodedVersion = encodeURIComponent(`release/${ucmVersion}`)
   const downloadURL = `${unisonGithubRepo}/releases/download/${urlEncodedVersion}/ucm-${operatingSystem}-${architecture}.tar.gz`
-  let ucmBinary = ''
   const downloaded = await tc.downloadTool(downloadURL)
   console.log(downloaded)
   const archive = `${downloaded}.tar.gz`
   await cli.exec('mv', [downloaded, archive])
-  ucmBinary = archive
-  if (!ucmBinary) core.setFailed(`Couldn't download UCM`)
-  if (ucmBinary.endsWith('.tar.gz')) {
-    await cli.exec('tar', ['-xzf', ucmBinary])
+  const unisonDir = "unison"
+  if (!archive) core.setFailed(`Couldn't download UCM`)
+  if (archive.endsWith('.tar.gz')) {
+    await cli.exec("mkdir", [unisonDir])
+    await cli.exec('tar', ['-xzf', archive, "--directory", unisonDir])
     fs.readdirSync('.').forEach((file) => { console.log(file) })
-    ucmBinary = "ucm"
   }
-  return ucmBinary
+  return unisonDir
 }
 
 async function ucm(...args: string[]): Promise<string> {
@@ -64,9 +63,9 @@ async function ucm(...args: string[]): Promise<string> {
   if (previous) {
     core.addPath(previous)
   } else {
-    const ucmBinary = await downloadUCM()
-    const binaryName = "ucm"
-    const ucmCached = await tc.cacheFile(ucmBinary, binaryName, 'ucm', ucmVersion)
+    const unisonDir = await downloadUCM()
+    const binaryName = "unison"
+    const ucmCached = await tc.cacheDir(unisonDir, binaryName, 'ucm', ucmVersion)
     core.addPath(ucmCached)
   }
 
