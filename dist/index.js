@@ -94,7 +94,7 @@ async function downloadUCM() {
     if (!ucmBinary)
         core.setFailed(`Couldn't download UCM`);
     if (ucmBinary.endsWith('.tar.gz')) {
-        await cli.exec('tar', ['-xz', ucmBinary]);
+        await cli.exec('tar', ['-xzf', ucmBinary]);
         fs.readdirSync('.').forEach((file) => { console.log(file); });
         ucmBinary = "ucm";
     }
@@ -122,7 +122,7 @@ async function run() {
     }
     finally { }
 }
-run();
+downloadUCM();
 
 
 /***/ }),
