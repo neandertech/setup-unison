@@ -18,11 +18,11 @@ jobs:
         uses: ./
       - name: Print version information
         if: steps.install-ucm.outputs.ucm-version != ''
-        run: echo ${{ steps.install-ucm.outputs.version-string }}
+        run: echo ${{ steps.install-ucm.outputs.ucm-version }}
       - name: Tag version
         if: ${{ github.event_name == 'push' }}
         run: |
-          echo "Tagging version: ${{ steps.install-ucm.outputs.version-string }}"
-          git tag  v${{ steps.install-ucm.outputs.version-string }}
-          git tag --force v1 v${{ steps.install-ucm.outputs.version-string }}
-          git push origin --tags
+          echo "Tagging version: ${{ steps.install-ucm.outputs.ucm-version}}"
+        # git tag v${{ steps.install-ucm.outputs.ucm-version }}
+        # git tag --force v1 v${{ steps.install-ucm.outputs.ucm-version }}
+        # git push origin --tags
