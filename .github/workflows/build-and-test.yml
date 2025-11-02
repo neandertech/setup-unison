@@ -13,7 +13,7 @@ jobs:
         with:
           fetch-depth: 0
           fetch-tags: true
-      - name: Install UCM
+      - name: Setup UCM
         id: install-ucm
         uses: ./
       - name: Print version information
