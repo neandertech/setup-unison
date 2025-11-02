@@ -23,6 +23,6 @@ jobs:
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main'}}
         run: |
           echo "Tagging version: ${{ steps.install-ucm.outputs.ucm-version}}"
-          git tag v${{ steps.install-ucm.outputs.ucm-version }}
+          git tag --force v${{ steps.install-ucm.outputs.ucm-version }}
           git tag --force v1 v${{ steps.install-ucm.outputs.ucm-version }}
           git push origin --tags
