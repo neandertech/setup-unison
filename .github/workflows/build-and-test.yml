@@ -25,4 +25,4 @@ jobs:
           echo "Tagging version: ${{ steps.install-ucm.outputs.ucm-version}}"
           git tag --force v${{ steps.install-ucm.outputs.ucm-version }}
           git tag --force v1 v${{ steps.install-ucm.outputs.ucm-version }}
-          git push origin --tags
+          git push origin --tags --force
