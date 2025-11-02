@@ -1,7 +1,7 @@
 import * as cli from '@actions/exec'
 import * as core from '@actions/core'
 import * as tc from '@actions/tool-cache'
-import * as fs from 'node:fs'
+import * as cache from '@actions/cache'
 
 const ucmVersion = core.getInput('version')
 const unisonGithubRepo = 'https://github.com/unisonweb/unison'
@@ -45,15 +45,13 @@ async function downloadUCM(): Promise<string> {
   const urlEncodedVersion = encodeURIComponent(`release/${ucmVersion}`)
   const downloadURL = `${unisonGithubRepo}/releases/download/${urlEncodedVersion}/ucm-${operatingSystem}-${architecture}.tar.gz`
   const downloaded = await tc.downloadTool(downloadURL)
-  console.log(downloaded)
+  core.info("Download UCM result : " + downloaded)
   const archive = `${downloaded}.tar.gz`
   await cli.exec('mv', [downloaded, archive])
   const unisonDir = "unison"
-  if (!archive) core.setFailed(`Couldn't download UCM`)
   if (archive.endsWith('.tar.gz')) {
     await cli.exec("mkdir", [unisonDir])
     await cli.exec('tar', ['-xzf', archive, "--directory", unisonDir])
-    fs.readdirSync('.').forEach((file) => { console.log(file) })
   }
   return unisonDir
 }
@@ -74,10 +72,18 @@ async function ucm(...args: string[]): Promise<string> {
 
 async function run(): Promise<void> {
   try {
+    if (!core.getBooleanInput("disableCache")){
+      await core.group("Restoring Unison codebase cache", async () => {
+        const result = await cache.restoreCache(["~/.unison"], "unison")
+        core.setOutput("ucm-cache-restored", result != undefined)
+      })
+    }
     await core.group('Install UCM', async () => {
       await ucm('--version')
       core.setOutput('ucm-version', ucmVersion)
     })
+    // Enabling auto-migration in Unison
+    await cli.exec('UNISON_MIGRATION="auto" >> $GITHUB_ENV')
   } finally { }
 }
 

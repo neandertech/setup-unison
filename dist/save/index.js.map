@@ -1,0 +1,1 @@
+{"version":3,"file":"index.js","names":["__webpack_require__","ab","__dirname"],"sources":["../webpack/runtime/compat"],"sourcesContent":["\nif (typeof __webpack_require__ !== 'undefined') __webpack_require__.ab = __dirname + \"/\";"],"mappings":"mBACA,UAAAA,sBAAA,YAAAA,oBAAAC,GAAAC,UAAA,I","ignoreList":[]}

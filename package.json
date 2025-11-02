@@ -5,7 +5,7 @@
   "description": "Install UCM",
   "main": "lib/main.js",
   "scripts": {
-    "build": "tsc",
+    "build": "ncc build src/setup.ts --source-map --minify --out dist/setup && ncc build src/save.ts --source-map --minify --out dist/save",
     "format": "prettier --write **/*.ts",
     "format-check": "prettier --check **/*.ts",
     "lint": "eslint src/**/*.ts",
@@ -27,6 +27,7 @@
   "dependencies": {
     "@actions/core": "^1.11.1",
     "@actions/exec": "^1.1.1",
+    "@actions/cache": "^4.1.0",
     "@actions/tool-cache": "^2.0.2",
     "compare-versions": "^6.1.1"
   },

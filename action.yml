@@ -16,6 +16,10 @@ inputs:
 outputs:
   ucm-version:
     description: 'Version of the installed UCM'
+  ucm-cache-restored:
+    description: 'Whether cache was restored'
 runs:
   using: 'node20'
-  main: 'dist/index.js'
+  main: 'dist/setup/index.js'
+  post: 'dist/save/index.js'
+  post-if: 'success()'
